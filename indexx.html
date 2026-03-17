@@ -1,0 +1,846 @@
+Olá! Parece que você enviou o mesmo código HTML duas vezes. Não se preocupe, entendi que você deseja fazer uma alteração nele.
+
+Para mudar a cor das estrelas na seção de depoimentos para um tom de rosa claro, ajustarei a propriedade `color` do seletor `.testimonial-item .stars` para `var(--primary-light)`, que é um rosa claro já definido em suas variáveis CSS.
+
+Aqui está o código HTML atualizado com essa modificação:
+
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Método Reset Metabólico 72H - Desinche a barriga em 3 dias com protocolo natural e eficaz">
+    <meta name="theme-color" content="#FF69B4">
+    <title>Método Reset Metabólico 72H - Desinche em 3 dias</title>
+    <style>
+        :root {
+            --primary-color: #FF69B4;
+            --primary-light: #FFC0CB;
+            --secondary-color: #DA70D6;
+            --text-dark: #333;
+            --text-light: #555;
+            --bg-light: #f9f9f9;
+            --bg-white: #ffffff;
+            --shadow-light: rgba(0, 0, 0, 0.08);
+            --shadow-medium: rgba(0, 0, 0, 0.12);
+            --border-radius-sm: 8px;
+            --border-radius-md: 12px;
+            --gradient-primary: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            padding: 4rem 0;
+            background-color: var(--bg-white);
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 10px var(--shadow-light);
+            border-radius: var(--border-radius-md);
+        }
+
+        section:nth-of-type(even) {
+            background-color: var(--bg-light);
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            text-align: center;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            text-align: center;
+            margin-bottom: 2.5rem;
+            position: relative;
+            color: var(--text-dark);
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary-color);
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--secondary-color);
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-light);
+        }
+
+        ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+            border-radius: var(--border-radius-md);
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 20px var(--shadow-medium);
+        }
+
+        .hero h1 {
+            color: white;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            color: rgba(255, 255, 255, 0.95);
+            font-weight: 300;
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+        }
+
+        /* Button Styles */
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .btn:hover,
+        .btn:focus {
+            background-color: #C25BBF;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            outline: 2px solid transparent;
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Grid Layouts */
+        .problem-list,
+        .truth-list,
+        .method-benefits-list,
+        .what-you-get-list,
+        .for-who-list,
+        .results-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .problem-item,
+        .truth-item,
+        .method-benefit-item,
+        .what-you-get-item,
+        .for-who-item,
+        .results-item {
+            background-color: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: var(--border-radius-md);
+            box-shadow: 0 2px 8px var(--shadow-light);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 105, 180, 0.1);
+        }
+
+        .problem-item:hover,
+        .truth-item:hover,
+        .method-benefit-item:hover,
+        .what-you-get-item:hover,
+        .for-who-item:hover,
+        .results-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px var(--shadow-medium);
+            border-color: var(--primary-color);
+        }
+
+        .problem-item p,
+        .truth-item p,
+        .method-benefit-item p,
+        .what-you-get-item p,
+        .for-who-item p,
+        .results-item p {
+            margin-bottom: 0;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .problem-item::before,
+        .truth-item::before,
+        .method-benefit-item::before,
+        .what-you-get-item::before,
+        .for-who-item::before,
+        .results-item::before {
+            content: '✨';
+            display: block;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        /* Intro Text */
+        .intro-text {
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            text-align: center;
+            font-size: clamp(1rem, 2vw, 1.15rem);
+            color: var(--text-light);
+        }
+
+        /* Product Showcase */
+        .product-showcase {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .product-showcase .main-product {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 2.5rem;
+            border-radius: var(--border-radius-md);
+            box-shadow: 0 8px 25px var(--shadow-medium);
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .product-showcase .main-product h3 {
+            color: white;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin-bottom: 1.5rem;
+        }
+
+        .product-showcase .main-product ul li {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.1rem;
+            padding-left: 2.5rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .product-showcase .main-product ul li::before {
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* Bonus Grid */
+        .bonus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .bonus-item {
+            background-color: var(--bg-white);
+            padding: 1.5rem;
+            border-radius: var(--border-radius-md);
+            box-shadow: 0 2px 8px var(--shadow-light);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid var(--primary-light);
+        }
+
+        .bonus-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 16px var(--shadow-medium);
+            border-color: var(--primary-color);
+        }
+
+        .bonus-item h4 {
+            font-size: 1.25rem;
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+        }
+
+        .bonus-item p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .bonus-item p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Guarantee & Access Sections */
+        .guarantee,
+        .access {
+            text-align: center;
+            padding: 3rem 0;
+            background-color: var(--bg-white);
+            border-radius: var(--border-radius-md);
+            box-shadow: 0 2px 10px var(--shadow-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .guarantee h3,
+        .access h3 {
+            color: var(--primary-color);
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            margin-bottom: 1rem;
+        }
+
+        .guarantee p,
+        .access p {
+            max-width: 700px;
+            margin: 0 auto 1rem;
+            font-size: clamp(1rem, 2vw, 1.15rem);
+            color: var(--text-light);
+        }
+
+        /* Pricing Section */
+        .pricing {
+            text-align: center;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 4rem 0;
+            border-radius: var(--border-radius-md);
+            box-shadow: 0 8px 25px var(--shadow-medium);
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing h2 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .pricing h2::after {
+            background: white;
+        }
+
+        .pricing .old-price {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            text-decoration: line-through;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .pricing .new-price {
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+            display: block;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .pricing .description {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 3rem 0;
+            background-color: var(--bg-light);
+            border-radius: var(--border-radius-md);
+            box-shadow: 0 2px 10px var(--shadow-light);
+            margin-top: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            font-weight: 500;
+            margin-bottom: 2rem;
+            color: var(--text-dark);
+        }
+
+        /* Text List */
+        .text-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .text-list li {
+            background-color: var(--bg-white);
+            padding: 0.8rem 1.5rem 0.8rem 2.5rem;
+            border-radius: 50px;
+            box-shadow: 0 2px 8px var(--shadow-light);
+            font-weight: 500;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+            cursor: default;
+            position: relative;
+            border: 1px solid var(--primary-light);
+        }
+
+        .text-list li:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--shadow-medium);
+            border-color: var(--primary-color);
+        }
+
+        .text-list li::before {
+            content: '✨';
+            position: absolute;
+            left: 0.8rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.1rem;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .testimonial-item {
+            background-color: var(--bg-white);
+            padding: 2rem;
+            border-radius: var(--border-radius-md);
+            box-shadow: 0 4px 15px var(--shadow-light);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid var(--primary-light);
+        }
+
+        .testimonial-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px var(--shadow-medium);
+            border-color: var(--primary-color);
+        }
+
+        .testimonial-item .quote {
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .testimonial-item .author {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-top: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .testimonial-item .stars {
+            color: var(--primary-light); /* Changed from #FFD700 to var(--primary-light) */
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+            letter-spacing: 0.2rem;
+        }
+
+        /* Urgency Message */
+        .urgency-message {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            font-weight: 600;
+            color: white;
+            margin-bottom: 1.5rem;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.03);
+                opacity: 0.9;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            section {
+                padding: 3rem 0;
+            }
+
+            h1 {
+                font-size: clamp(2rem, 8vw, 3.5rem);
+            }
+
+            h2 {
+                font-size: clamp(1.5rem, 6vw, 2.5rem);
+            }
+
+            .hero {
+                padding: 4rem 0;
+            }
+
+            .btn {
+                padding: 0.8rem 2rem;
+                font-size: 1rem;
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .problem-list,
+            .truth-list,
+            .method-benefits-list,
+            .what-you-get-list,
+            .for-who-list,
+            .results-list,
+            .bonus-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-showcase .main-product {
+                padding: 2rem;
+            }
+
+            .text-list {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .text-list li {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .pricing .new-price {
+                font-size: clamp(2rem, 6vw, 4rem);
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 3rem 0;
+            }
+
+            section {
+                padding: 2.5rem 0;
+                margin-bottom: 1rem;
+                border-radius: var(--border-radius-sm);
+            }
+
+            h1 {
+                font-size: clamp(1.75rem, 7vw, 2.5rem);
+            }
+
+            h2 {
+                font-size: clamp(1.25rem, 5vw, 2rem);
+            }
+
+            .product-showcase .main-product {
+                padding: 1.5rem;
+            }
+
+            .testimonial-item,
+            .bonus-item {
+                padding: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="container">
+            <p class="subtitle">PÁGINA DE VENDAS</p>
+            <h1>MÉTODO RESET METABÓLICO 72H</h1>
+            <p>Desinche a barriga, elimine retenção e recupere sua leveza em apenas 3 dias</p>
+            <a href="#oferta" class="btn">QUERO DESINCHAR EM 72H</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="problema">
+            <div class="container">
+                <h2>Você já acordou com a barriga inchada mesmo sem ter comido muito?</h2>
+                <p class="intro-text">Ou sente que:</p>
+                <div class="problem-list">
+                    <div class="problem-item"><p>sua barriga está sempre estufada</p></div>
+                    <div class="problem-item"><p>suas roupas apertam no final do dia</p></div>
+                    <div class="problem-item"><p>seu corpo parece pesado e lento</p></div>
+                </div>
+                <p class="intro-text" style="margin-top: 2rem;">A verdade é que muitas vezes não é gordura. Pode ser inflamação e retenção de líquidos. E isso pode ser resolvido com um protocolo simples de 72 horas.</p>
+            </div>
+        </section>
+
+        <section id="verdade">
+            <div class="container">
+                <h2>A VERDADE QUE POUCA GENTE CONTA</h2>
+                <p class="intro-text">Muitas pessoas pensam que estão ganhando gordura. Mas na realidade o corpo pode estar sofrendo com:</p>
+                <div class="truth-list">
+                    <div class="truth-item"><p>retenção de líquidos</p></div>
+                    <div class="truth-item"><p>digestão lenta</p></div>
+                    <div class="truth-item"><p>inflamação intestinal</p></div>
+                </div>
+                <p class="intro-text" style="margin-top: 2rem;">Quando isso acontece, o abdômen fica:</p>
+                <div class="truth-list">
+                    <div class="truth-item"><p>inchado</p></div>
+                    <div class="truth-item"><p>duro</p></div>
+                    <div class="truth-item"><p>estufado</p></div>
+                </div>
+                <p class="intro-text" style="margin-top: 2rem;">A boa notícia? Isso pode melhorar rapidamente quando você ajuda seu corpo a reiniciar o metabolismo.</p>
+            </div>
+        </section>
+
+        <section id="apresentando">
+            <div class="container">
+                <p class="intro-text" style="margin-bottom: 0;">APRESENTANDO</p>
+                <h2>MÉTODO RESET METABÓLICO 72H</h2>
+                <p class="intro-text">Um protocolo simples criado para ajudar seu corpo a:</p>
+                <ul class="method-benefits-list">
+                    <li>reduzir o inchaço abdominal</li>
+                    <li>melhorar a digestão</li>
+                    <li>diminuir retenção de líquidos</li>
+                    <li>aumentar a sensação de leveza</li>
+                </ul>
+                <p class="intro-text" style="margin-top: 2rem;">Tudo usando ingredientes naturais e acessíveis.</p>
+            </div>
+        </section>
+
+        <section id="como-funciona">
+            <div class="container">
+                <h2>COMO FUNCIONA O MÉTODO</h2>
+                <p class="intro-text">O protocolo utiliza ingredientes ricos em:</p>
+                <ul class="text-list">
+                    <li>fibras</li>
+                    <li>antioxidantes</li>
+                    <li>nutrientes naturais</li>
+                </ul>
+                <p class="intro-text" style="margin-top: 2rem;">Esses elementos ajudam o organismo a:</p>
+                <ul class="text-list">
+                    <li>melhorar o funcionamento intestinal</li>
+                    <li>reduzir inflamação</li>
+                    <li>eliminar excesso de líquidos</li>
+                </ul>
+                <p class="intro-text" style="margin-top: 2rem;">O resultado pode ser uma sensação visível de desinchaço em poucos dias.</p>
+            </div>
+        </section>
+
+        <section id="o-que-receber">
+            <div class="container">
+                <h2>O QUE VOCÊ VAI RECEBER</h2>
+                <div class="product-showcase">
+                    <div class="main-product">
+                        <h3>EBOOK COMPLETO</h3>
+                        <p>O guia completo do Método Reset Metabólico 72H, contendo:</p>
+                        <ul>
+                            <li>explicação do método</li>
+                            <li>protocolo completo de 3 dias</li>
+                            <li>receitas detox</li>
+                            <li>rotina para reduzir inchaço</li>
+                        </ul>
+                    </div>
+                </div>
+                <h3 style="text-align: center; margin-top: 3rem; color: var(--text-dark);">BÔNUS EXCLUSIVOS</h3>
+                <div class="bonus-grid">
+                    <div class="bonus-item">
+                        <h4>BÔNUS 1</h4>
+                        <p>7 Sucos Anti-Inchaço</p>
+                        <p>Receitas naturais que ajudam na digestão e hidratação.</p>
+                    </div>
+                    <div class="bonus-item">
+                        <h4>BÔNUS 2</h4>
+                        <p>Plano Alimentar de 7 Dias</p>
+                        <p>Cardápio simples para manter o resultado após o protocolo.</p>
+                    </div>
+                    <div class="bonus-item">
+                        <h4>BÔNUS 3</h4>
+                        <p>Lista de Alimentos que Desincham a Barriga</p>
+                        <p>Saiba exatamente o que comer para evitar inflamação.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="para-quem">
+            <div class="container">
+                <h2>PARA QUEM É ESTE MÉTODO</h2>
+                <ul class="for-who-list">
+                    <li>sente a barriga inchada com frequência</li>
+                    <li>quer melhorar a digestão</li>
+                    <li>deseja reduzir retenção de líquidos</li>
+                    <li>quer se sentir mais leve no dia a dia</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="resultados">
+            <div class="container">
+                <h2>EM APENAS 3 DIAS VOCÊ PODE SENTIR</h2>
+                <ul class="results-list">
+                    <li>menos inchaço abdominal</li>
+                    <li>mais leveza no corpo</li>
+                    <li>digestão mais confortável</li>
+                    <li>sensação de bem-estar</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="depoimentos">
+            <div class="container">
+                <h2>O QUE NOSSAS ALUNAS DIZEM</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-item">
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                        <p class="quote">"Incrível! Em 3 dias já senti uma diferença enorme. Minha barriga desinchou e me sinto muito mais leve. Recomendo!"</p>
+                        <p class="author">Ana P., 34 anos</p>
+                    </div>
+                    <div class="testimonial-item">
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                        <p class="quote">"Eu vivia com a barriga estufada e nada resolvia. O Método Reset Metabólico foi um divisor de águas. Minha digestão melhorou muito!"</p>
+                        <p class="author">Carla M., 41 anos</p>
+                    </div>
+                    <div class="testimonial-item">
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                        <p class="quote">"Simples de seguir e com resultados rápidos. Perdi 2kg de retenção em 72h e me sinto com mais energia. Valeu cada centavo!"</p>
+                        <p class="author">Beatriz S., 29 anos</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="guarantee">
+            <div class="container">
+                <h3>GARANTIA DE 7 DIAS</h3>
+                <p>Você pode testar o método por 7 dias completos. Se não gostar, basta pedir reembolso e seu dinheiro será devolvido. Sem perguntas.</p>
+            </div>
+        </section>
+
+        <section class="access">
+            <div class="container">
+                <h3>ACESSO IMEDIATO</h3>
+                <p>Após a compra você recebe acesso instantâneo ao ebook para começar hoje mesmo.</p>
+            </div>
+        </section>
+
+        <section id="oferta" class="pricing">
+            <div class="container">
+                <h2>OFERTA ESPECIAL</h2>
+                <p class="urgency-message">🚨 Últimas vagas com este preço promocional! 🚨</p>
+                <span class="old-price">De $27</span>
+                <span class="new-price">Por apenas $17</span>
+                <p class="description">Acesso completo ao método + todos os bônus.</p>
+                <a href="#" class="btn">QUERO DESINCHAR EM 72H</a>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container">
+                <p>CLIQUE NO BOTÃO ABAIXO PARA COMEÇAR A SENTIR A LEVEZA EM SEU CORPO!</p>
+                <a href="#oferta" class="btn">QUERO DESINCHAR EM 72H</a>
+            </div>
+        </section>
+    </main>
+
+    <footer style="text-align: center; padding: 2rem; background-color: var(--text-dark); color: white; margin-top: 2rem;">
+        <p>&copy; 2024 Método Reset Metabólico 72H. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>
